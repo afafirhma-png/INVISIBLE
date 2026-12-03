@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INVISIBLE | Business Dependency & Recovery</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <div class="brand-mark">I</div>
+      <p class="eyebrow">BUSINESS CONTINUITY PLATFORM</p>
+      <h1>Welcome to INVISIBLE</h1>
+      <p class="muted">Discover hidden dependencies before they disrupt your business.</p>
+      <label for="login-name">Your name</label>
+      <input id="login-name" type="text" placeholder="Enter your name" required>
+      <label for="login-role">Login as</label>
+      <select id="login-role">
+        <option>Business Owner</option>
+        <option>Business Manager</option>
+        <option>Employee</option>
+      </select>
+      <button class="btn primary full" type="submit">Login to dashboard</button>
+      <p class="login-note">Demo website · Your data is saved in this browser</p>
+    </form>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">I</span><span>INVISIBLE</span></div>
+      <div class="side-caption">WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="dependencies"><span>⌘</span> Dependency Mapping</button>
+        <button class="nav-link" data-page="analysis"><span>◉</span> Disruption Analysis</button>
+        <button class="nav-link" data-page="recovery"><span>✓</span> Recovery Plan</button>
+        <button class="nav-link" data-page="reports"><span>▤</span> Risk Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-caption">ACCOUNT</div>
+        <div class="user-mini"><div class="avatar" id="user-avatar">U</div><div><strong id="side-user">User</strong><small id="side-role">Business Owner</small></div></div>
+        <button id="logout-btn" class="logout-btn">↪ Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">BUSINESS CONTINUITY</span><h2 id="page-title">Dashboard</h2></div>
+        <div class="top-user"><span class="status-dot"></span><span id="top-user-name">User</span></div>
+      </header>
+
+      <section id="page-dashboard" class="page active-page">
+        <div class="welcome-row">
+          <div><h1>Good to see you, <span id="welcome-name">User</span></h1><p class="muted">Here is the current health of your business dependencies.</p></div>
+          <button class="btn primary" data-go="analysis">＋ Simulate disruption</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon navy">⌘</div><p>Total Resources</p><h2 id="stat-resources">0</h2><small>Tracked business resources</small></article>
+          <article class="stat-card"><div class="stat-icon red">!</div><p>High-Risk Dependencies</p><h2 id="stat-high">0</h2><small>Require immediate attention</small></article>
+          <article class="stat-card"><div class="stat-icon orange">◷</div><p>Disruptions Simulated</p><h2 id="stat-disruptions">0</h2><small>Scenarios analyzed</small></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><p>Recovery Actions</p><h2 id="stat-actions">0</h2><small>Actions in your recovery plan</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><h3>Dependency overview</h3><p class="muted">Risk level across tracked resources</p></div><button class="text-btn" data-go="dependencies">View all →</button></div><div id="dashboard-dependencies" class="compact-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Recommended actions</h3><p class="muted">Start with these recovery steps</p></div></div><div id="dashboard-actions" class="action-list"></div></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent disruption history</h3><p class="muted">Your latest simulations</p></div><button class="text-btn" data-go="reports">View reports →</button></div><div id="dashboard-history"></div></article>
+      </section>
+
+      <section id="page-dependencies" class="page">
+        <div class="page-intro"><div><h1>Dependency Mapping</h1><p class="muted">View the resources your business relies on and their alternatives.</p></div><button id="add-resource-btn" class="btn primary">＋ Add resource</button></div>
+        <div class="notice"><strong>How it works:</strong> Each resource can depend on another resource. If a resource fails, the connected resources may also be affected.</div>
+        <div id="dependency-list" class="resource-grid"></div>
+        <div class="panel"><div class="panel-heading"><div><h3>Dependency chain</h3><p class="muted">A simplified view of direct business dependencies</p></div></div><div id="dependency-chain" class="chain-view"></div></div>
+      </section>
+
+      <section id="page-analysis" class="page">
+        <div class="page-intro"><div><h1>Disruption Analysis</h1><p class="muted">Simulate a resource failure to discover its impact on the business.</p></div></div>
+        <div class="analysis-layout">
+          <article class="panel">
+            <h3>Run a disruption scenario</h3>
+            <p class="muted">Select a resource and describe the possible disruption.</p>
+            <form id="scenario-form" class="form-stack">
+              <label for="scenario-resource">Affected resource</label><select id="scenario-resource"></select>
+              <label for="scenario-type">Disruption type</label><select id="scenario-type"><option>Supplier unavailable</option><option>Equipment failure</option><option>Staff shortage</option><option>Delivery delay</option><option>System outage</option><option>Other</option></select>
+              <label for="scenario-notes">Additional details</label><textarea id="scenario-notes" rows="3" placeholder="Describe what might happen..."></textarea>
+              <button class="btn primary" type="submit">Analyze disruption</button>
+            </form>
+          </article>
+          <article class="panel result-panel"><div class="panel-heading"><div><h3>Impact analysis</h3><p class="muted">Results appear here after simulation</p></div></div><div id="analysis-result" class="empty-state"><div class="empty-icon">◉</div><strong>No analysis yet</strong><p>Select a resource and run a scenario.</p></div></article>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><h3>How impact is calculated</h3><p class="muted">A simple rule-based demonstration model</p></div></div><p class="muted">INVISIBLE identifies the selected resource and any resources that directly depend on it. The number of affected resources and the selected resource's risk level are used to estimate the scenario risk. This is a student-project demo, not a certified risk assessment.</p></div>
+      </section>
+
+      <section id="page-recovery" class="page">
+        <div class="page-intro"><div><h1>Business Recovery Plan</h1><p class="muted">Track actions that can help restore normal business operations.</p></div><button id="add-action-btn" class="btn primary">＋ Add action</button></div>
+        <div class="panel">
+          <div class="progress-heading"><div><h3>Recovery progress</h3><p class="muted" id="progress-label">0 of 0 actions completed</p></div><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <div id="recovery-actions" class="recovery-list"></div>
+        </div>
+      </section>
+
+      <section id="page-reports" class="page">
+        <div class="page-intro"><div><h1>Risk Reports & Insights</h1><p class="muted">Review disruption history and current risk indicators.</p></div><button id="export-btn" class="btn secondary">↓ Export report</button></div>
+        <div class="stats-grid report-stats">
+          <article class="stat-card"><p>Total Disruptions</p><h2 id="report-disruptions">0</h2><small>Saved simulations</small></article>
+          <article class="stat-card"><p>High-Risk Resources</p><h2 id="report-high">0</h2><small>Current resource mapping</small></article>
+          <article class="stat-card"><p>Recovery Rate</p><h2 id="report-recovery">0%</h2><small>Recovery actions completed</small></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h3>Disruption history</h3><p class="muted">All simulations saved in this browser</p></div></div><div id="report-history"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Risk distribution</h3><p class="muted">Current resources by risk category</p></div></div><div id="risk-bars"></div></article>
+      </section>
+      <footer>INVISIBLE · Hidden Dependency Detector <span>Student project demonstration</span></footer>
+    </main>
+  </div>
+
+  <dialog id="resource-dialog" class="modal">
+    <form id="resource-form" class="modal-card">
+      <div class="modal-heading"><div><h3>Add business resource</h3><p class="muted">Add a resource and its direct dependency.</p></div><button type="button" class="icon-close" data-close="resource-dialog">×</button></div>
+      <label for="resource-name">Resource name</label><input id="resource-name" required placeholder="e.g. Backup generator">
+      <label for="resource-category">Category</label><select id="resource-category"><option>Supplier</option><option>Equipment</option><option>Staff</option><option>Technology</option><option>Inventory</option><option>Delivery</option><option>Other</option></select>
+      <label for="resource-risk">Risk level</label><select id="resource-risk"><option>Low</option><option selected>Medium</option><option>High</option></select>
+      <label for="resource-dependency">Depends on</label><select id="resource-dependency"></select>
+      <label for="resource-alternative">Alternative resource</label><input id="resource-alternative" placeholder="e.g. Backup supplier">
+      <div class="modal-actions"><button type="button" class="btn secondary" data-close="resource-dialog">Cancel</button><button class="btn primary" type="submit">Save resource</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="action-dialog" class="modal">
+    <form id="action-form" class="modal-card">
+      <div class="modal-heading"><div><h3>Add recovery action</h3><p class="muted">Create a step for your recovery plan.</p></div><button type="button" class="icon-close" data-close="action-dialog">×</button></div>
+      <label for="action-title">Action title</label><input id="action-title" required placeholder="e.g. Contact backup supplier">
+      <label for="action-detail">Description</label><textarea id="action-detail" rows="3" placeholder="What needs to be done?"></textarea>
+      <div class="modal-actions"><button type="button" class="btn secondary" data-close="action-dialog">Cancel</button><button class="btn primary" type="submit">Save action</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
